@@ -1,8 +1,10 @@
 import { formatPrice } from "../utils/formatPrice";
 import { useCart } from "../context/CartContext";
+import { useUser } from "../context/UserContext";
 
 const Cart = () => {
   const { cart, increase, decrease, total } = useCart();
+  const { token } = useUser();
 
   return (
     <div className="container mt-4" style={{ maxWidth: "600px" }}>
@@ -54,6 +56,7 @@ const Cart = () => {
         <h5 className="mt-3">Total: ${formatPrice(total)}</h5>
         <button
           className="btn btn-primary mt-2"
+          disabled={!token}
           onClick={() => {}}
         >
           Pagar
